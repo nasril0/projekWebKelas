@@ -123,14 +123,14 @@ php artisan jwt:secret
 ### 3. Siapkan database MySQL (XAMPP)
 
 1. Buka **XAMPP Control Panel**, klik **Start** pada **MySQL**.
-2. Buat database bernama `tugasweb` (bisa lewat phpMyAdmin).
+2. Buat database bernama `tugasWebKelas` (bisa lewat phpMyAdmin).
 3. Pastikan konfigurasi `.env` sesuai:
 
 ```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=tugasweb
+DB_DATABASE=tugasWebKelas
 DB_USERNAME=root
 DB_PASSWORD=
 ```
