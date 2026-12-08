@@ -1,21 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'Beranda - Website Saya')
 
-    <title>Beranda - Website Saya</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <!-- Halaman Utama -->
+@section('content')
     <section class="hero">
 
         <div class="hero-content">
+
+            <span class="eyebrow">Pemrograman Web &middot; Minggu 12</span>
 
             <h1 id="greetingText">Hallo, Selamat Datang</h1>
 
@@ -23,21 +15,28 @@
 
             <div class="quote-section" aria-label="Kutipan inspiratif">
                 <p class="quote-label">Kutipan hari ini</p>
-                <p id="quoteText" aria-live="polite">“Langkah kecil yang dilakukan dengan tekun akan membawa kita lebih dekat pada tujuan.”</p>
+                <p id="quoteText" aria-live="polite">&ldquo;Langkah kecil yang dilakukan dengan tekun akan membawa kita lebih dekat pada tujuan.&rdquo;</p>
                 <p id="quoteAuthor"></p>
                 <button type="button" class="button button-secondary" id="refreshQuoteBtn">
                     Kutipan lain
                 </button>
             </div>
 
-            <a href="tentang.html" class="button" id="masukBtn">
-                Masuk
-            </a>
+            <div class="cta-group">
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="button" id="masukBtn">
+                    {{ auth()->check() ? 'Buka Dashboard' : 'Masuk' }}
+                </a>
+                <a href="{{ route('tentang') }}" class="button button-secondary">
+                    Tentang Saya
+                </a>
+            </div>
 
         </div>
 
     </section>
+@endsection
 
+@push('scripts')
     <script>
         const waktuSekarang = new Date();
         const jam = waktuSekarang.getHours();
@@ -97,14 +96,5 @@
 
         refreshQuoteBtn.addEventListener("click", loadQuote);
         loadQuote();
-
-        document.getElementById("masukBtn").addEventListener("click", function (event) {
-            event.preventDefault();
-            alert("Anda akan masuk ke halaman berikutnya!");
-            window.location.href = this.href;
-        });
     </script>
-
-</body>
-
-</html>
+@endpush
